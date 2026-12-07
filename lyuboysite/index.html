@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA — Digital Experience</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #08090d;
+    color: white;
+    font-family: 'Inter', sans-serif;
+}
+
+header {
+    height: 85px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8%;
+    border-bottom: 1px solid #20212a;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #a78bfa;
+}
+
+nav {
+    display: flex;
+    gap: 35px;
+}
+
+nav a {
+    color: #a3a3ad;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: white;
+}
+
+.contact {
+    background: #a78bfa;
+    color: #08090d;
+    border: none;
+    padding: 13px 23px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.hero {
+    min-height: 650px;
+    padding: 130px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.tag {
+    display: inline-block;
+    color: #c4b5fd;
+    border: 1px solid #40345e;
+    background: #171323;
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: clamp(45px, 6vw, 76px);
+    line-height: 1.08;
+    letter-spacing: -4px;
+    margin-bottom: 25px;
+}
+
+h1 span {
+    color: #a78bfa;
+}
+
+.hero p {
+    color: #92929e;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 500px;
+}
+
+.buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.primary, .secondary {
+    padding: 16px 25px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.primary {
+    background: #a78bfa;
+    border: none;
+}
+
+.secondary {
+    background: transparent;
+    color: white;
+    border: 1px solid #34343e;
+}
+
+.primary:hover, .secondary:hover {
+    transform: translateY(-4px);
+}
+
+.visual {
+    width: 350px;
+    height: 350px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: radial-gradient(circle, #a78bfa 0%, #6141a5 25%, #171323 55%, transparent 70%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 110px;
+    box-shadow: 0 0 100px #8b5cf633;
+    animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    padding: 45px 8%;
+    border-top: 1px solid #20212a;
+    border-bottom: 1px solid #20212a;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat h2 {
+    font-size: 36px;
+    color: #a78bfa;
+    margin-bottom: 10px;
+}
+
+.stat p {
+    color: #888894;
+    font-size: 13px;
+}
+
+section {
+    padding: 100px 8%;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 55px;
+}
+
+.section-title h2 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.section-title p {
+    color: #92929e;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: #111219;
+    border: 1px solid #242530;
+    border-radius: 15px;
+    padding: 35px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: #a78bfa;
+}
+
+.card .icon {
+    font-size: 35px;
+    margin-bottom: 25px;
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #92929e;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.projects {
+    background: #0c0d13;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project {
+    height: 260px;
+    border-radius: 15px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background: linear-gradient(135deg, #33215a, #171323);
+    transition: .3s;
+}
+
+.project:nth-child(2) {
+    background: linear-gradient(135deg, #173c45, #111c27);
+}
+
+.project:nth-child(3) {
+    background: linear-gradient(135deg, #51302e, #21151c);
+}
+
+.project:nth-child(4) {
+    background: linear-gradient(135deg, #333c66, #171323);
+}
+
+.project:hover {
+    transform: scale(1.02);
+}
+
+.project h3 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.project p {
+    color: #c0c0cb;
+    font-size: 13px;
+}
+
+.cta {
+    text-align: center;
+    background: linear-gradient(135deg, #171323, #111219);
+    border: 1px solid #302642;
+    border-radius: 20px;
+    padding: 75px 25px;
+}
+
+.cta h2 {
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+
+.cta p {
+    color: #92929e;
+    margin-bottom: 30px;
+}
+
+footer {
+    padding: 35px 8%;
+    border-top: 1px solid #242530;
+    display: flex;
+    justify-content: space-between;
+    color: #777783;
+    font-size: 13px;
+}
+
+@media(max-width: 850px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding-top: 90px;
+    }
+
+    .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .visual {
+        width: 250px;
+        height: 250px;
+        font-size: 80px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        display: none;
+    }
+}
+
+@media(max-width: 550px) {
+    header {
+        padding: 0 5%;
+    }
+
+    .contact {
+        padding: 10px 14px;
+    }
+
+    .stats {
+        padding: 30px 3%;
+    }
+
+    .stat h2 {
+        font-size: 25px;
+    }
+
+    .stat p {
+        font-size: 10px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 70px 5%;
+    }
+
+    footer {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    h1 {
+        letter-spacing: -2px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">NEX<span>ORA.</span></div>
+
+    <nav>
+        <a href="#home">Главная</a>
+        <a href="#services">Услуги</a>
+        <a href="#projects">Проекты</a>
+        <a href="#contact">Контакты</a>
+    </nav>
+
+    <button class="contact" onclick="contactUs()">Связаться</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="tag">✦ DIGITAL AGENCY / 2026</div>
+
+        <h1>Создаём<br>цифровое <span>будущее.</span></h1>
+
+        <p>
+            Мы превращаем идеи в современные цифровые продукты.
+            Дизайн, технологии и инновации объединяются в одном месте.
+        </p>
+
+        <div class="buttons">
+            <button class="primary" onclick="showProjects()">Наши проекты ↗</button>
+            <button class="secondary" onclick="contactUs()">Подробнее</button>
+        </div>
+    </div>
+
+    <div class="visual">✦</div>
+</section>
+
+<div class="stats">
+    <div class="stat">
+        <h2>50+</h2>
+        <p>Завершённых проектов</p>
+    </div>
+
+    <div class="stat">
+        <h2>30+</h2>
+        <p>Довольных клиентов</p>
+    </div>
+
+    <div class="stat">
+        <h2>5+</h2>
+        <p>Лет опыта</p>
+    </div>
+</div>
+
+<section id="services">
+    <div class="section-title">
+        <h2>Наши услуги</h2>
+        <p>Всё необходимое для развития вашего бизнеса.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="icon">💻</div>
+            <h3>Web Development</h3>
+            <p>Создаём быстрые, современные и адаптивные сайты с использованием новейших технологий.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🎨</div>
+            <h3>UI / UX Design</h3>
+            <p>Разрабатываем красивые интерфейсы, которые делают взаимодействие удобным и приятным.</p>
+        </div>
+
+        <div class="card">
+            <div class="icon">🚀</div>
+            <h3>Digital Solutions</h3>
+            <p>Помогаем превращать идеи в эффективные цифровые решения для бизнеса.</p>
+        </div>
+    </div>
+</section>
+
+<section class="projects" id="projects">
+    <div class="section-title">
+        <h2>Наши проекты</h2>
+        <p>Несколько направлений нашей работы.</p>
+    </div>
+
+    <div class="project-grid">
+        <div class="project">
+            <h3>Modern Websites</h3>
+            <p>Современные веб-платформы</p>
+        </div>
+
+        <div class="project">
+            <h3>Creative Design</h3>
+            <p>Креативные цифровые интерфейсы</p>
+        </div>
+
+        <div class="project">
+            <h3>Business Platform</h3>
+            <p>Решения для компаний</p>
+        </div>
+
+        <div class="project">
+            <h3>Future Technology</h3>
+            <p>Новые цифровые возможности</p>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <div class="cta">
+        <h2>Есть интересная идея?</h2>
+        <p>Давайте вместе создадим что-то особенное.</p>
+        <button class="primary" onclick="contactUs()">Начать проект ↗</button>
+    </div>
+</section>
+</main>
+
+<footer>
+    <div class="logo">NEX<span>ORA.</span></div>
+    <p>© 2026 NEXORA. Все права защищены.</p>
+    <p>Designed for the future.</p>
+</footer>
+
+<script>
+function contactUs() {
+    alert("Спасибо за интерес к NEXORA! Скоро мы свяжемся с вами.");
+}
+
+function showProjects() {
+    document.querySelector("#projects").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+const cards = document.querySelectorAll(".card");
+
+cards.forEach((card, index) => {
+    card.addEventListener("click", () => {
+        const title = card.querySelector("h3").textContent;
+        alert("Вы выбрали услугу: " + title);
+    });
+});
+</script>
+
+</body>
+</html>
